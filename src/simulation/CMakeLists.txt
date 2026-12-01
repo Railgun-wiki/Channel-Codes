@@ -1,0 +1,3 @@
+add_executable(channel_codes main.cpp)
+target_compile_features(channel_codes PRIVATE cxx_std_17)
+target_link_libraries(channel_codes PRIVATE cc_convolutional cc_channel cc_viterbi)

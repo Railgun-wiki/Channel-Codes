@@ -1,0 +1,3 @@
+add_library(cc_convolutional STATIC convolutional.cpp)
+target_link_libraries(cc_convolutional PUBLIC cc_headers)
+target_compile_features(cc_convolutional PRIVATE cxx_std_17)
