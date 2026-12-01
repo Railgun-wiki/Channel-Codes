@@ -72,6 +72,17 @@ Channel-Codes/
 
 各模块从自己的目录接手。可直接替换 C++ 占位函数。若模块选用 Rust 实现，在该模块的 `CMakeLists.txt` 中接入对应的库，保留对外 CMake 目标、头文件和 C ABI 符号。
 
+## 命令行构建
+
+准备 CMake 3.20 或更高版本及支持 C++17 的编译器。在包含 `CMakeLists.txt` 的仓库根目录运行
+
+```sh
+cmake -S . -B build
+cmake --build build
+```
+
+在 Linux 上可运行 `./build/src/simulation/channel_codes --help` 检查入口。Windows 上的构建位置由生成器决定，使用 [开发指南](../README.md#开发指南) 所示的 IDE 构建入口即可。
+
 ## 必做验收
 
 1. **构建和编码。** 在干净检出的环境中按记录的命令编译，验证公共头文件和实际实现能通过 C ABI 链接。核对 4 个状态各自的 0、1 两条转移、输出次序和终止状态，运行 A 的手算向量。
